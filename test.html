@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script type="text/javascript">
+     function print()
+     {
+        var n=parseInt(document.getElementById("txtNumber").value);
+        var s="";
+        for(i=1;i<=10;i++){
+            if(i%2==0)
+            s=s+"<span style='color:green'>"+n+"*"+i+"="+n*i+"</span><br/>";
+            else
+            s=s+"<span style='color:red'>"+n+"*"+i+"="+n*i+"</span><br/>";
+        }
+        document.getElementById("dTable").innerHTML=s;
+       
+     }
+        </script>
+</head>
+<body>
+ Enter Number:  <input type="number" id="txtNumber" name="txtNumber"/><br/>
+ 
+ <input type="button" onclick="print()" value="Print Table" id="btnClick" name="btnClick"/> 
+ <div id="dTable"></div>
+</body>
+</html>

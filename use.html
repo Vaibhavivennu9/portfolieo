@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<script type="text/javascript">//internal script
+    //alert("Hello, World!");
+    //A=10;
+    //B=20;
+    //C=A+B;
+    //alert("The sum of A and B is: " + C);
+    function greet() {
+        var x=document .getElementById("txtname").value;
+        console.log("Hello, World!  "+x);
+    }
+    function add(){
+        if(document .getElementById("txtnum1").value=="" || document.getElementById("txtnum2").value==""){
+            console.log("Please enter a number");
+            return;
+        }
+        var a=document .getElementById("txtnum1").value;
+        var b=document.getElementById("txtnum2").value;
+        var c=parseInt(a)+parseInt(b);
+        document.getElementById("result").innerHTML = "sum: " + c;
+    }
+    function printTable(){
+        if(document .getElementById("txtnum").value==""){
+            console.log("Please enter a number");
+            return;
+        }
+        var l=parseInt(document.getElementById("txtnum").value);
+        var r=parseInt(document.getElementById("txtrange").value);
+        
+        document.getElementById("result").innerHTML = "<h1>Multiplication Table from  "+l+" to "+r+"</h1>";
+        s="<table id='result'>";
+            s+="<tr>";
+        for( i=l;i<=r;i++){
+        s+="<td width='200px' >";
+            for(j=1;j<=10;j++){
+                if(j%2==0){
+                    s += "<span style='color:green;'>" + i + " x " + j + " = " + (i*j) + "</span><br>";
+                } else {
+                    s += "<span style='color:red;'>" + i + " x " + j + " = " + (i*j) + "</span><br>";
+                }
+            }
+            s+="</td>";
+        }
+        s+="</tr>";
+        s+="</table>";
+        document.getElementById("result").innerHTML += s;
+
+    }
+</script>
+
+<body>
+    <h1>Internal java Script</h1>
+    Enter name: <input type="number" id="txtname" name="txtname" placeholder="Enter your name"/><br>
+    <input type="button" value="click me" onmouseover="greet()"/><br>
+       Enter a number: <input type="number" id="txtnum1" name="txtnum1" placeholder="Enter a number"/><br>
+       Enter a number: <input type="number" id="txtnum2" name="txtnum2" placeholder="Enter a number"/><br>
+       <input type="button" value="click me" onclick="add()"/>
+       <div class="table">
+        Enter number:<input type="number" id="txtnum" name="txtnum" placeholder="Enter a number"/><br>
+        Enter range:<input type="number" id="txtrange" name="txtrange" placeholder="Enter a range"/><br>
+         
+        <input type="button" value="print table" onclick="printTable()"/>
+       </div>
+       <div id="result">
+        
+       </div>
+</body>
+</html>
